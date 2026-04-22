@@ -86,7 +86,9 @@ export async function GET(req: NextRequest) {
       }
     });
 
-    return NextResponse.json({ repos });
+    return NextResponse.json({ repos }, {
+      headers: { "Cache-Control": "no-store" },
+    });
   } catch (err) {
     console.error("GitHub trending fetch error:", err);
     return NextResponse.json({ repos: [], error: "Failed to fetch" }, { status: 500 });

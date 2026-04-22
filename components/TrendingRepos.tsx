@@ -24,6 +24,12 @@ function SkeletonCard() {
   );
 }
 
+const SINCE_LABEL: Record<string, string> = {
+  daily: "Trending Today",
+  weekly: "Trending This Week",
+  monthly: "Trending This Month",
+};
+
 export default function TrendingRepos({ lang, since }: Props) {
   const [repos, setRepos] = useState<GithubRepo[]>([]);
   const [loading, setLoading] = useState(true);
@@ -32,7 +38,7 @@ export default function TrendingRepos({ lang, since }: Props) {
   useEffect(() => {
     setLoading(true);
     setError(false);
-    fetch(`/api/github?lang=${encodeURIComponent(lang)}&since=${since}`)
+    fetch(`/api/github?lang=${encodeURIComponent(lang)}&since=${since}&t=${Date.now()}`)
       .then((r) => r.json())
       .then((d) => {
         setRepos(d.repos || []);
@@ -69,6 +75,11 @@ export default function TrendingRepos({ lang, since }: Props) {
 
   return (
     <div className="grid gap-4">
+      <div className="flex items-center gap-2 text-sm font-medium text-zinc-500 dark:text-zinc-400 mb-1">
+        <span className="inline-block w-2 h-2 rounded-full bg-emerald-400" />
+        {SINCE_LABEL[since] || "Trending"} · {repos.length} repos
+        {lang && <span className="text-indigo-500 dark:text-indigo-400">in {lang}</span>}
+      </div>
       {repos.map((repo) => (
         <a
           key={repo.url}
@@ -113,7 +124,7 @@ export default function TrendingRepos({ lang, since }: Props) {
               {formatNumber(repo.forks)}
             </span>
             {repo.todayStars && (
-              <span className="ml-auto text-emerald-500 font-medium">
+              <span className="ml-auto flex items-center gap-1 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 font-semibold px-2 py-0.5 rounded-full">
                 ▲ {repo.todayStars}
               </span>
             )}
