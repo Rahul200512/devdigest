@@ -6,7 +6,6 @@ import { formatNumber } from "@/lib/utils";
 
 interface Props {
   lang: string;
-  since: string;
 }
 
 function SkeletonCard() {
@@ -24,13 +23,7 @@ function SkeletonCard() {
   );
 }
 
-const SINCE_LABEL: Record<string, string> = {
-  daily: "Trending Today",
-  weekly: "Trending This Week",
-  monthly: "Trending This Month",
-};
-
-export default function TrendingRepos({ lang, since }: Props) {
+export default function TrendingRepos({ lang }: Props) {
   const [repos, setRepos] = useState<GithubRepo[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -38,7 +31,7 @@ export default function TrendingRepos({ lang, since }: Props) {
   useEffect(() => {
     setLoading(true);
     setError(false);
-    fetch(`/api/github?lang=${encodeURIComponent(lang)}&since=${since}&t=${Date.now()}`)
+    fetch(`/api/github?lang=${encodeURIComponent(lang)}&since=daily&t=${Date.now()}`)
       .then((r) => r.json())
       .then((d) => {
         setRepos(d.repos || []);
@@ -48,7 +41,7 @@ export default function TrendingRepos({ lang, since }: Props) {
         setError(true);
         setLoading(false);
       });
-  }, [lang, since]);
+  }, [lang]);
 
   if (loading)
     return (
@@ -76,8 +69,8 @@ export default function TrendingRepos({ lang, since }: Props) {
   return (
     <div className="grid gap-4">
       <div className="flex items-center gap-2 text-sm font-medium text-zinc-500 dark:text-zinc-400 mb-1">
-        <span className="inline-block w-2 h-2 rounded-full bg-emerald-400" />
-        {SINCE_LABEL[since] || "Trending"} · {repos.length} repos
+        <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+        Trending Today · {repos.length} repos
         {lang && <span className="text-indigo-500 dark:text-indigo-400">in {lang}</span>}
       </div>
       {repos.map((repo) => (

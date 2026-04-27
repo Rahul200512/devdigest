@@ -17,15 +17,12 @@ const TABS: { id: Tab; label: string; emoji: string }[] = [
 export default function Home() {
   const [activeTab, setActiveTab] = useState<Tab>("github");
   const [lang, setLang] = useState("");
-  const [since, setSince] = useState("daily");
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
     const savedLang = localStorage.getItem("devdigest_lang") || "";
-    const savedSince = localStorage.getItem("devdigest_since") || "daily";
     const savedDark = localStorage.getItem("devdigest_dark") === "true";
     setLang(savedLang);
-    setSince(savedSince);
     setDark(savedDark);
   }, []);
 
@@ -41,11 +38,6 @@ export default function Home() {
   const handleLangChange = (l: string) => {
     setLang(l);
     localStorage.setItem("devdigest_lang", l);
-  };
-
-  const handleSinceChange = (s: string) => {
-    setSince(s);
-    localStorage.setItem("devdigest_since", s);
   };
 
   return (
@@ -112,18 +104,13 @@ export default function Home() {
         {/* Language filter — only for GitHub + dev.to */}
         {activeTab !== "hackernews" && (
           <div className="mb-6">
-            <LanguageFilter
-              lang={lang}
-              since={since}
-              onLangChange={handleLangChange}
-              onSinceChange={handleSinceChange}
-            />
+            <LanguageFilter lang={lang} onLangChange={handleLangChange} />
           </div>
         )}
 
         {/* Feed */}
         <div>
-          {activeTab === "github" && <TrendingRepos lang={lang} since={since} />}
+          {activeTab === "github" && <TrendingRepos lang={lang} />}
           {activeTab === "hackernews" && <HackerNewsFeed />}
           {activeTab === "devto" && <DevToFeed lang={lang} />}
         </div>
@@ -142,7 +129,7 @@ export default function Home() {
         <a href="https://dev.to" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-600 dark:hover:text-zinc-400">
           dev.to
         </a>
-        . Updates every 30 min.
+        . Fresh data every day.
       </footer>
     </div>
   );
