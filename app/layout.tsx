@@ -15,6 +15,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "DevDigest — Real-time developer feed",
   description: "GitHub trending, HackerNews top stories, and dev.to articles in one place. Stay current as a developer.",
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+  },
 };
 
 export default function RootLayout({
