@@ -147,12 +147,25 @@ export default function Home() {
         </div>
       </main>
 
-      <footer className="mt-16 border-t border-zinc-200 dark:border-zinc-700/60 py-6 text-center text-xs text-zinc-400 dark:text-zinc-600">
-        DevDigest · Data from{" "}
-        <a href="https://github.com/trending" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-600 dark:hover:text-zinc-400">GitHub</a>,{" "}
-        <a href="https://news.ycombinator.com" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-600 dark:hover:text-zinc-400">HackerNews</a>,{" "}
-        <a href="https://dev.to" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-600 dark:hover:text-zinc-400">dev.to</a>.
-        Fresh data every day.
+      <footer className="mt-16 border-t border-zinc-200 dark:border-zinc-700/60 py-8 text-center text-xs text-zinc-400 dark:text-zinc-600">
+        <p className="mb-2 text-sm font-medium text-zinc-500 dark:text-zinc-400">
+          Built by{" "}
+          <a
+            href="https://github.com/Rahul200512"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-indigo-500 hover:text-indigo-600 dark:text-indigo-400 dark:hover:text-indigo-300 font-semibold transition-colors"
+          >
+            Rahul Reddy Avula
+          </a>
+        </p>
+        <p>
+          Data from{" "}
+          <a href="https://github.com/trending" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-600 dark:hover:text-zinc-400">GitHub</a>,{" "}
+          <a href="https://news.ycombinator.com" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-600 dark:hover:text-zinc-400">HackerNews</a>,{" "}
+          <a href="https://dev.to" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-600 dark:hover:text-zinc-400">dev.to</a>{" "}
+          · Fresh data every day.
+        </p>
       </footer>
     </div>
   );
