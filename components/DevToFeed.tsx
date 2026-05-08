@@ -86,18 +86,10 @@ export default function DevToFeed({ lang, search }: Props) {
 
   return (
     <div className="grid gap-4">
-      <div className="flex items-center justify-between mb-1">
-        <div className="flex items-center gap-2 text-sm font-medium text-zinc-500 dark:text-zinc-400">
-          <span className="inline-block w-2 h-2 rounded-full bg-violet-400 animate-pulse" />
-          Latest Articles · {filtered.length}
-          {lang && <span className="text-violet-500 dark:text-violet-400">in {lang}</span>}
-        </div>
-        <button onClick={load} className="flex items-center gap-1.5 text-xs text-zinc-400 hover:text-violet-500 dark:hover:text-violet-400 transition-colors px-2 py-1 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">
-          <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
-          </svg>
-          Refresh
-        </button>
+      <div className="flex items-center gap-2 text-sm font-medium text-zinc-500 dark:text-zinc-400 mb-1">
+        <span className="inline-block w-2 h-2 rounded-full bg-violet-400 animate-pulse" />
+        Latest Articles · {filtered.length}
+        {lang && <span className="text-violet-500 dark:text-violet-400">in {lang}</span>}
       </div>
       {!filtered.length && <div className="text-center py-12 text-zinc-400">{search ? `No articles match "${search}"` : "No articles found."}</div>}
       {filtered.map((article) => {
