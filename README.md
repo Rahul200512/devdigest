@@ -101,6 +101,12 @@ devdigest/
 
 ---
 
+## Author
+
+**Rahul Reddy Avula** · [GitHub](https://github.com/Rahul200512)
+
+---
+
 ## License
 
 MIT — free to use, modify, and distribute.
