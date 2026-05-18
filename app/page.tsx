@@ -151,7 +151,7 @@ export default function Home() {
         <p className="mb-2 text-sm font-medium text-zinc-500 dark:text-zinc-400">
           Built by{" "}
           <a
-            href="https://github.com/Rahul200512"
+            href="https://www.linkedin.com/in/rahul-reddy-avula-37572b328/"
             target="_blank"
             rel="noopener noreferrer"
             className="text-indigo-500 hover:text-indigo-600 dark:text-indigo-400 dark:hover:text-indigo-300 font-semibold transition-colors"

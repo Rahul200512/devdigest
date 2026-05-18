@@ -4,6 +4,7 @@
 
 Stop opening 5 tabs every morning. DevDigest pulls GitHub Trending, HackerNews top stories, and dev.to articles into one clean feed — updated every day automatically.
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-devdigest--eight.vercel.app-indigo?logo=vercel)](https://devdigest-eight.vercel.app)
 ![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38bdf8?logo=tailwindcss&logoColor=white)
@@ -103,7 +104,7 @@ devdigest/
 
 ## Author
 
-**Rahul Reddy Avula** · [GitHub](https://github.com/Rahul200512)
+**Rahul Reddy Avula** · [LinkedIn](https://www.linkedin.com/in/rahul-reddy-avula-37572b328/) · [GitHub](https://github.com/Rahul200512)
 
 ---
 
